@@ -5,9 +5,7 @@ Install a formula with `brew install tkersey/tap/<formula>`.
 | Formula | Installed executable names | Count |
 |---|---|---:|
 | `seq` | `seq` | 1 |
-| `lift` | `bench_stats` | 1 |
 | `ledger` | `ledger` | 1 |
-| `memory-note` | `memory-note` | 1 |
 | `siwc` | `siwc` | 1 |
 
 Each package installs one command. Release archives come from
@@ -37,19 +35,24 @@ Homebrew's supported uninstall path for that installation. Do not automatically
 unpin packages, remove same-name files manually, or affect independent copies.
 Formula removal itself neither uninstalls CAS nor stops a running scheduler.
 
+## Lift and memory-note retirement
+
+The `lift` and `memory-note` formulas are retired. Existing installations,
+historical releases, and saved notes are unchanged. Before uninstalling, check
+local scripts and schedules for calls to `bench_stats` or `memory-note`. See the
+[Skills-Zig migration notes](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
+
 ## Earlier migrations
 
-TypeSafe is retired. Lift now installs only `bench_stats`; `perf_report` is removed.
-The Lift parser benchmark remains a development target in
-[Skills-Zig](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
-Historical releases and existing data/evidence remain unchanged.
+TypeSafe and Lift's earlier `perf_report` command are also retired.
 
 Check `brew list --versions` and `brew list --pinned` first. Do not automatically
-unpin a package. For an installation containing all five surviving formulas:
+unpin a package. If you have Seq, Ledger, and SIWC installed, upgrade them
+together.
 
 ```sh
 brew update
-brew upgrade --formula tkersey/tap/seq tkersey/tap/lift tkersey/tap/ledger tkersey/tap/memory-note tkersey/tap/siwc
+brew upgrade --formula tkersey/tap/seq tkersey/tap/ledger tkersey/tap/siwc
 # Only when the owned TypeSafe package is installed:
 brew uninstall --formula tkersey/tap/typesafe
 ```
