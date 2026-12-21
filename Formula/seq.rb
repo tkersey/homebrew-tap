@@ -1,18 +1,18 @@
 class Seq < Formula
   desc "Native observation compiler for agent session evidence"
   homepage "https://github.com/tkersey/skills-zig"
-  version "1.9.1"
+  version "1.10.0"
   license "MIT"
 
   if OS.mac?
     depends_on arch: :arm64
     depends_on macos: :sequoia
     url "https://github.com/tkersey/skills-zig/releases/download/seq-v#{version}/seq-v#{version}-darwin-arm64.tar.gz"
-    sha256 "245c9c9e6b9d32411facbb75137ec4773284dd118d96326033a0145fe7acc414"
+    sha256 "8aecb47ed76fc53ac4842d7d272a973ff4261e5d7113853e0ddb444d135cd229"
   else
     depends_on arch: :x86_64
     url "https://github.com/tkersey/skills-zig/releases/download/seq-v#{version}/seq-v#{version}-linux-x86_64.tar.gz"
-    sha256 "5964ee2af091ac443b0695e13c9f5671ab1c7e08bcde1ccc7ef8d7c12a6b2125"
+    sha256 "e91d7a5086a33deb42d70ab76975b33ae81b6275952cf6a42b8cf5505b95bfd9"
   end
 
   def install
