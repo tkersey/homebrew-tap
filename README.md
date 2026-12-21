@@ -20,13 +20,6 @@ Install Assay with `brew install tkersey/tap/assay`. It is a passive assessment
 kernel: it reads local documents, runs no evaluator, uses no network, and grants
 no authority. Its formula test runs a real offline assessment and receipt check.
 
-## Lift and memory-note retirement
-
-The `lift` and `memory-note` formulas are retired. Existing installations,
-historical releases, and saved notes are unchanged. Before uninstalling, check
-local scripts and schedules for calls to `bench_stats` or `memory-note`. See the
-[Skills-Zig migration notes](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
-
 ## CAS retirement
 
 CAS is retired. The [native-Codex workflow migration](https://github.com/tkersey/dotfiles/pull/387)
@@ -47,16 +40,24 @@ Homebrew's supported uninstall path for that installation. Do not automatically
 unpin packages, remove same-name files manually, or affect independent copies.
 Formula removal itself neither uninstalls CAS nor stops a running scheduler.
 
+## Lift and memory-note retirement
+
+The `lift` and `memory-note` formulas are retired. Existing installations,
+historical releases, and saved notes are unchanged. Before uninstalling, check
+local scripts and schedules for calls to `bench_stats` or `memory-note`. See the
+[Skills-Zig migration notes](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
+
 ## Earlier migrations
 
 TypeSafe and Lift's earlier `perf_report` command are also retired.
 
 Check `brew list --versions` and `brew list --pinned` first. Do not automatically
-unpin a package. For an installation containing all four surviving formulas:
+unpin a package. If you have Seq, Ledger, and SIWC installed, upgrade them
+together.
 
 ```sh
 brew update
-brew upgrade --formula tkersey/tap/seq tkersey/tap/ledger tkersey/tap/siwc tkersey/tap/assay
+brew upgrade --formula tkersey/tap/seq tkersey/tap/ledger tkersey/tap/siwc
 # Only when the owned TypeSafe package is installed:
 brew uninstall --formula tkersey/tap/typesafe
 ```
