@@ -1,15 +1,15 @@
 class Ledger < Formula
   desc "Native artifact validation and durable protocol runtime"
   homepage "https://github.com/tkersey/skills-zig"
-  version "1.12.1"
+  version "1.12.2"
   license "MIT"
 
   if OS.mac?
     url "https://github.com/tkersey/skills-zig/releases/download/ledger-v#{version}/ledger-v#{version}-darwin-arm64.tar.gz"
-    sha256 "e15161464e65c8a5bb77a748087c9358c23d9e67ec5e8a644631cf6dc7fa973b"
+    sha256 "964b574f6fdf46472010bc5f139919f2a10263830902541d30b9690b101cdfd7"
   else
     url "https://github.com/tkersey/skills-zig/releases/download/ledger-v#{version}/ledger-v#{version}-linux-x86_64.tar.gz"
-    sha256 "8d21badecc3ab87a94a023eb45c8da06351dd419dc31cd73c29059cf83327bc3"
+    sha256 "8938a1e948286490e2173b051e69e15bd265fa7a46dd5e2e734a186beb799a39"
   end
 
   on_macos do
