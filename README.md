@@ -5,13 +5,11 @@ Install a formula with `brew install tkersey/tap/<formula>`.
 | Formula | Installed executable names | Count |
 |---|---|---:|
 | `seq` | `seq` | 1 |
-| `lift` | `bench_stats` | 1 |
 | `ledger` | `ledger` | 1 |
-| `memory-note` | `memory-note` | 1 |
 | `siwc` | `siwc` | 1 |
 | `assay` | `assay` | 1 |
 
-These six packages expose six executable names. Release archives come from
+Each package installs one command. Release archives come from
 [Skills-Zig](https://github.com/tkersey/skills-zig/releases), with pinned hashes
 for macOS ARM64 (macOS 15 or later) and Linux x86-64.
 
@@ -21,6 +19,13 @@ a real ChatGPT account is not required for installation or package validation.
 Install Assay with `brew install tkersey/tap/assay`. It is a passive assessment
 kernel: it reads local documents, runs no evaluator, uses no network, and grants
 no authority. Its formula test runs a real offline assessment and receipt check.
+
+## Lift and memory-note retirement
+
+The `lift` and `memory-note` formulas are retired. Existing installations,
+historical releases, and saved notes are unchanged. Before uninstalling, check
+local scripts and schedules for calls to `bench_stats` or `memory-note`. See the
+[Skills-Zig migration notes](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
 
 ## CAS retirement
 
@@ -44,17 +49,14 @@ Formula removal itself neither uninstalls CAS nor stops a running scheduler.
 
 ## Earlier migrations
 
-TypeSafe is retired. Lift now installs only `bench_stats`; `perf_report` is removed.
-The Lift parser benchmark remains a development target in
-[Skills-Zig](https://github.com/tkersey/skills-zig/blob/main/docs/release/README.md#cli-retirement-migration).
-Historical releases and existing data/evidence remain unchanged.
+TypeSafe and Lift's earlier `perf_report` command are also retired.
 
 Check `brew list --versions` and `brew list --pinned` first. Do not automatically
-unpin a package. For an installation containing all five surviving formulas:
+unpin a package. For an installation containing all four surviving formulas:
 
 ```sh
 brew update
-brew upgrade --formula tkersey/tap/seq tkersey/tap/lift tkersey/tap/ledger tkersey/tap/memory-note tkersey/tap/siwc
+brew upgrade --formula tkersey/tap/seq tkersey/tap/ledger tkersey/tap/siwc tkersey/tap/assay
 # Only when the owned TypeSafe package is installed:
 brew uninstall --formula tkersey/tap/typesafe
 ```
