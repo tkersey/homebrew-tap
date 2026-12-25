@@ -37,9 +37,26 @@ case "$1 $2" in
       echo "unexpected api path $path" >&2; exit 1
     fi
     ;;
-  "run watch") ;;
   "run view")
-    cat "$state/conclusion-$3-$(attempt_of "$3")"
+    not_found="$state/not-found-$3-$(attempt_of "$3")"
+    missing_left=$(cat "$not_found" 2>/dev/null || echo 0)
+    if [[ "$missing_left" -gt 0 ]]; then
+      echo $((missing_left - 1)) >"$not_found"
+      echo "HTTP 404: Not Found" >&2
+      exit 1
+    fi
+    if [[ " $* " == *" status "* ]]; then
+      pending="$state/pending-$3-$(attempt_of "$3")"
+      left=$(cat "$pending" 2>/dev/null || echo 0)
+      if [[ "$left" -gt 0 ]]; then
+        echo $((left - 1)) >"$pending"
+        echo in_progress
+      else
+        echo completed
+      fi
+    else
+      cat "$state/conclusion-$3-$(attempt_of "$3")"
+    fi
     ;;
   "run rerun")
     run=$3
@@ -120,6 +137,34 @@ echo success >"$FAKE_DIR/conclusion-200-1"
 expect "a successful run needs no retry" "$script" supervise o/r 200 4 60
 [[ ! -f "$FAKE_DIR/reruns" ]] || { echo "FAIL: unexpected rerun" >&2; exit 1; }
 
+reset_state supervise-in-progress
+echo success >"$FAKE_DIR/conclusion-205-1"
+echo 3 >"$FAKE_DIR/pending-205-1"
+expect "supervise waits for an in-progress run to complete" env POLL_SECONDS=7 "$script" supervise o/r 205 4 60
+[[ "$(paste -sd, "$FAKE_DIR/sleeps")" == 7,7,7 ]] || { echo "FAIL: polling" >&2; exit 1; }
+[[ ! -f "$FAKE_DIR/reruns" ]] || { echo "FAIL: in-progress run was re-run" >&2; exit 1; }
+
+reset_state supervise-poll-cap
+echo success >"$FAKE_DIR/conclusion-206-1"
+echo 99 >"$FAKE_DIR/pending-206-1"
+expect_not "supervise gives up when a run never completes" env POLLS_MAX=3 "$script" supervise o/r 206 4 60
+
+reset_state supervise-transient-404
+echo success >"$FAKE_DIR/conclusion-207-1"
+echo 2 >"$FAKE_DIR/not-found-207-1"
+echo 1 >"$FAKE_DIR/pending-207-1"
+expect "supervise tolerates initial HTTP 404 right after workflow dispatch" \
+  env VIEW_RETRIES_MAX=4 VIEW_RETRY_SECONDS=3 POLL_SECONDS=11 "$script" supervise o/r 207 4 60
+[[ "$(paste -sd, "$FAKE_DIR/sleeps")" == 3,3,11 ]] || { echo "FAIL: transient 404 sleeps" >&2; exit 1; }
+[[ ! -f "$FAKE_DIR/reruns" ]] || { echo "FAIL: transient 404 triggered rerun" >&2; exit 1; }
+
+reset_state supervise-persistent-404
+echo success >"$FAKE_DIR/conclusion-208-1"
+echo 9 >"$FAKE_DIR/not-found-208-1"
+expect_not "supervise fails when run view persistently 404s past retry cap" \
+  env VIEW_RETRIES_MAX=3 VIEW_RETRY_SECONDS=2 "$script" supervise o/r 208 4 60
+[[ "$(paste -sd, "$FAKE_DIR/sleeps")" == 2,2 ]] || { echo "FAIL: persistent 404 sleeps" >&2; exit 1; }
+
 reset_state supervise-retry
 echo failure >"$FAKE_DIR/conclusion-201-1"
 echo failure >"$FAKE_DIR/conclusion-201-2"
@@ -173,7 +218,7 @@ cat >"$FAKE_DIR/runs.json" <<'EOF'
 {"workflow_runs":[
   {"id":301,"conclusion":"failure","run_attempt":1,"path":".github/workflows/pr-ci.yml","head_branch":"feat/a","head_sha":"aaa"},
   {"id":302,"conclusion":"failure","run_attempt":1,"path":".github/workflows/pr-ci.yml","head_branch":"feat/a","head_sha":"aaa"},
-  {"id":303,"conclusion":"cancelled","run_attempt":4,"path":".github/workflows/release-lift.yml","head_branch":"lift-v1","head_sha":"ccc"},
+  {"id":303,"conclusion":"cancelled","run_attempt":4,"path":".github/workflows/release-siwc.yml","head_branch":"siwc-v1","head_sha":"ccc"},
   {"id":304,"conclusion":"success","run_attempt":1,"path":".github/workflows/pr-ci.yml","head_branch":"feat/a","head_sha":"aaa"},
   {"id":305,"conclusion":"failure","run_attempt":1,"path":".github/workflows/retry-unacquired-runners.yml","head_branch":"main","head_sha":"ddd"},
   {"id":306,"conclusion":"failure","run_attempt":1,"path":".github/workflows/pr-ci.yml","head_branch":"feat/old","head_sha":"old"},
