@@ -1,14 +1,14 @@
 class Siwc < Formula
   desc "Native Sign in with ChatGPT credential manager"
   homepage "https://github.com/tkersey/skills-zig"
-  version "0.1.11"
+  version "0.1.12"
 
   if OS.mac?
     url "https://github.com/tkersey/skills-zig/releases/download/siwc-v#{version}/siwc-v#{version}-darwin-arm64.tar.gz"
-    sha256 "4f4eade485071c1a2578f51369fbb8bbd4ed28de4cf602e1b56f9f8445b70f46"
+    sha256 "7405007f0024f658ca0eaae2894263ed72300c006d40223da0af0a9b716fcf9d"
   else
     url "https://github.com/tkersey/skills-zig/releases/download/siwc-v#{version}/siwc-v#{version}-linux-x86_64.tar.gz"
-    sha256 "5c44bc8c3d2dea9db40216631e2a412fef9bc6ead2021c28f688ffeae050894c"
+    sha256 "1b6dc54accc2f3d7917903fddac546d960a9c90f3e3dbfff854305d841978318"
   end
 
   on_macos do
